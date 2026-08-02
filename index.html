@@ -7,18 +7,18 @@
 <style>
   :root{
     --bg:        #fdf4fa;   /* extra-soft pink page background */
-    --bg2:       #f4f8ff;   /* secondary soft blue            */
-    --ink:       #6b5066;   /* main text (soft plum)          */
-    --ink-soft:  #9d8399;   /* softer text                    */
-    --pink:      #ffc8e1;   /* soft accent pink (decor)       */
+    --bg2:       #f4f8ff;   /* secondary soft blue             */
+    --ink:       #6b5066;   /* main text (soft plum)           */
+    --ink-soft:  #9d8399;   /* softer text                     */
+    --pink:      #ffc8e1;   /* soft accent pink (decor)        */
     --pink-deep: #ff9ec9;   /* deeper pink (buttons/headings) */
-    --mint:      #cdf2e0;   /* soft accent mint               */
-    --butter:    #fff1c9;   /* soft butter yellow             */
-    --lavender:  #e2d7ff;   /* soft accent lavender           */
-    --lav-deep:  #b9a3ff;   /* deeper lavender (legible)      */
-    --sky:       #d4eaff;   /* soft accent sky blue           */
-    --card:      #ffffff;   /* card background                */
-    --card-edge: #ffe3f1;   /* card border                    */
+    --mint:      #cdf2e0;   /* soft accent mint                */
+    --butter:    #fff1c9;   /* soft butter yellow              */
+    --lavender:  #e2d7ff;   /* soft accent lavender            */
+    --lav-deep:  #b9a3ff;   /* deeper lavender (legible)       */
+    --sky:       #d4eaff;   /* soft accent sky blue            */
+    --card:      #ffffff;   /* card background                 */
+    --card-edge: #ffe3f1;   /* card border                     */
     --shadow:    0 18px 40px rgba(180,120,170,.22);
     --radius:    26px;
   }
@@ -95,20 +95,12 @@
     display:flex; align-items:center; justify-content:center; font-size:42px;
   }
   .s1 .cover{ background:linear-gradient(135deg,var(--pink),var(--butter)); }
-  .s2 .cover{ background:linear-gradient(135deg,#e9e9f3,#dfe7f5); }
+  .s2 .cover{ background:linear-gradient(135deg,var(--lavender),var(--sky)); }
   .season h3{ font-size:20px; margin-bottom:4px; }
   .season p{ font-size:13px; color:var(--ink-soft); }
   .season .go{
     margin-top:14px; display:inline-block; font-size:13px; font-weight:bold;
     color:#fff; background:var(--pink-deep); padding:8px 16px; border-radius:999px;
-  }
-  .season.locked{ cursor:not-allowed; opacity:.85; }
-  .season.locked:hover{ transform:none; box-shadow:var(--shadow); }
-  .season.locked .go{ background:#cbb8c8; }
-  .lockpill{
-    position:absolute; top:12px; right:12px; font-size:11px; font-weight:bold;
-    background:#fff; color:var(--ink-soft); padding:4px 10px; border-radius:999px;
-    border:1px solid var(--card-edge);
   }
 
   .deck{
@@ -155,6 +147,7 @@
     background:var(--card); border:2px solid var(--card-edge);
     border-radius:var(--radius); box-shadow:var(--shadow);
     padding:26px; margin:14px auto 0; max-width:560px;
+    text-align:center;
   }
 
   .scroll-hint{
@@ -162,70 +155,48 @@
     font-size:13px; color:var(--ink-soft); animation:bob 2.4s ease-in-out infinite;
   }
 
+  /* BOYFRIEND EVOLUTION STAGE & METER */
   #battle .stage{
-    width:100%; max-width:560px; height:260px; margin:10px auto 0;
+    width:100%; max-width:560px; height:275px; margin:10px auto 0;
     border-radius:var(--radius); position:relative; overflow:hidden;
     background:linear-gradient(180deg,#dff1ff 0 62%, #cdeecf 62% 100%);
     border:2px solid var(--card-edge); box-shadow:var(--shadow);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 10px;
   }
   .wild{
-    position:absolute; left:50%; top:40%; transform:translate(-50%,-50%);
-    font-size:74px; transition:opacity .25s ease; animation:sway 3s ease-in-out infinite;
+    font-size:72px; transition:transform .2s ease; animation:sway 3s ease-in-out infinite;
+    user-select: none;
   }
-  .ground{ position:absolute; bottom:14px; left:50%; transform:translateX(-50%); width:150px; height:18px; background:rgba(0,0,0,.08); border-radius:50%; filter:blur(2px); }
-
-  .pokeball{
-    position:absolute; width:42px; height:42px; border-radius:50%;
-    left:50%; bottom:18px; transform:translateX(-50%);
-    box-shadow:inset 0 -3px 6px rgba(0,0,0,.25), 0 4px 10px rgba(0,0,0,.2);
-    border:3px solid #2b2b2b; opacity:0;
+  .evo-badge{
+    position:absolute; top:12px; left:12px; background:rgba(255,255,255,0.92);
+    padding:6px 14px; border-radius:999px; font-size:13px; font-weight:bold;
+    color:var(--ink); border:1px solid var(--card-edge);
   }
-  .pokeball::after{
-    content:""; position:absolute; left:50%; top:50%; width:12px; height:12px;
-    background:#fff; border:3px solid #2b2b2b; border-radius:50%;
-    transform:translate(-50%,-50%);
+  .evo-sub{
+    font-size: 13px; color: var(--ink); margin-top: 6px; font-weight: bold;
+    max-width: 90%; line-height: 1.3;
   }
-  @keyframes throw{
-    0%{ bottom:18px; transform:translateX(-50%) scale(.7); opacity:1; }
-    60%{ bottom:150px; transform:translateX(-50%) scale(1); }
-    100%{ bottom:120px; transform:translateX(-50%) scale(1); }
+  
+  .meter-container {
+    width: 80%; max-width: 320px; background: #fff; height: 18px;
+    border-radius: 999px; border: 2px solid var(--card-edge); margin: 15px auto 5px;
+    overflow: hidden; position: relative; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
   }
-  @keyframes shake{
-    0%,100%{ transform:translateX(-50%) rotate(0); }
-    25%{ transform:translateX(-62%) rotate(-18deg); }
-    75%{ transform:translateX(-38%) rotate(18deg); }
+  .meter-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, var(--pink-deep), var(--lav-deep));
+    transition: width 0.2s ease; border-radius: 999px;
   }
-
-  .tray{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px; }
-  .ballbtn{
-    width:46px; height:46px; border-radius:50%; cursor:pointer;
-    border:3px solid #2b2b2b; position:relative; transition:transform .15s ease;
-  }
-  .ballbtn:hover{ transform:scale(1.12); }
-  .ballbtn.sel{ outline:4px solid var(--lavender); outline-offset:2px; }
-  .ballbtn::after{
-    content:""; position:absolute; left:50%; top:50%; width:12px; height:12px;
-    background:#fff; border:3px solid #2b2b2b; border-radius:50%;
-    transform:translate(-50%,-50%);
-  }
-  .b-poke{   background:linear-gradient(#ee1515 0 50%, #fff 50% 100%); }
-  .b-great{  background:linear-gradient(#3c5aa6 0 50%, #fff 50% 100%); }
-  .b-ultra{  background:linear-gradient(#212121 0 50%, #fff 50% 100%); }
-  .b-master{ background:linear-gradient(#7b2fbe 0 50%, #fff 50% 100%); }
-  .b-love{   background:linear-gradient(#ff8fc7 0 50%, #fff 50% 100%); }
-
-  .ballinfo{ margin-top:10px; font-size:14px; color:var(--ink-soft); min-height:38px; }
-  .ballinfo b{ color:var(--ink); }
 
   .btn{
     display:inline-block; margin-top:18px; cursor:pointer; border:none;
     font-family:inherit; font-size:16px; font-weight:bold; color:#fff;
     background:linear-gradient(90deg,var(--pink-deep),var(--lav-deep));
     padding:14px 30px; border-radius:999px; box-shadow:var(--shadow);
-    transition:transform .15s ease;
-    text-decoration:none;
+    transition:transform .15s ease; text-decoration:none;
   }
   .btn:hover{ transform:translateY(-3px); }
+  .btn:active{ transform:scale(0.95); }
   .btn:disabled{ opacity:.5; cursor:not-allowed; transform:none; }
 
   .overlay{
@@ -236,10 +207,11 @@
       radial-gradient(900px 600px at 50% 0%, #fff7fc, transparent 60%),
       var(--bg);
     opacity:0; pointer-events:none; transition:opacity .6s ease;
+    overflow-y:auto;
   }
   .overlay.show{ opacity:1; pointer-events:auto; }
-  .overlay h1{ font-size:clamp(34px,8vw,72px); margin-bottom:12px; }
-  .overlay p{ color:var(--ink-soft); font-size:clamp(16px,3vw,22px); max-width:520px; margin-bottom:8px; }
+  .overlay h1{ font-size:clamp(32px,7vw,64px); margin-bottom:12px; }
+  .overlay p{ color:var(--ink-soft); font-size:clamp(15px,2.5vw,19px); max-width:540px; margin-bottom:8px; }
 
   #fadeBlack{
     position:fixed; inset:0; z-index:60; background:#fff;
@@ -250,6 +222,12 @@
   .confetti{ position:fixed; top:-20px; width:10px; height:14px; z-index:55; border-radius:2px; animation:fall linear forwards; }
   @keyframes fall{ to{ transform:translateY(105vh) rotate(540deg); opacity:.9; } }
   .typed::after{ content:"|"; animation:twinkle 1s steps(1) infinite; }
+
+  .letter-box {
+    background: #fff; border: 2px dashed var(--pink-deep); border-radius: var(--radius);
+    padding: 24px; margin: 20px 0; max-width: 540px; text-align: left;
+    font-size: 15px; line-height: 1.6; color: var(--ink); box-shadow: var(--shadow);
+  }
 </style>
 </head>
 <body>
@@ -260,22 +238,21 @@
 <div class="archive" id="archive">
   <div class="tag">✦ a little archive of us ✦</div>
   <h1>Our Adventure Archive</h1>
-  <p class="sub">Every season we make gets saved here. Tap in to relive our moments, milestones, and the capture of a wild me. 🐾💕</p>
+  <p class="sub">Every season we make gets saved here. Tap in to relive our moments, milestones, and how you evolve me as a boyfriend. 🐾💕</p>
 
   <div class="seasons">
     <div class="season s1" id="season1">
       <div class="cover">🌸</div>
       <h3>Season&nbsp;1</h3>
-      <p>April → June 2025 · How it begun</p>
+      <p>April → June · How it begun</p>
       <span class="go">Open adventure →</span>
     </div>
 
-    <div class="season s2 locked" id="season2">
-      <span class="lockpill">🔒 soon</span>
-      <div class="cover">✨</div>
+    <div class="season s2" id="season2">
+      <div class="cover">💖</div>
       <h3>Season&nbsp;2</h3>
-      <p>now loading... (it's us, again 💞)</p>
-      <span class="go">Coming soon</span>
+      <p>July · Our Official Monthsary ✨</p>
+      <span class="go">Enter Season 2 →</span>
     </div>
   </div>
 </div>
@@ -284,7 +261,7 @@
 <div class="deck" id="deck">
 
   <!-- Season 1 opener -->
-  <section class="slide">
+  <section class="slide" id="sec-s1">
     <div class="inner">
       <div class="chip">Season 1 · Wrapped</div>
       <h2>Welcome to <span class="grad">Season&nbsp;One</span> 🌷</h2>
@@ -299,12 +276,11 @@
   <!-- APRIL - MAY -->
   <section class="slide">
     <div class="inner">
-      <div class="chip">Chapter 01 · April - May 2025</div>
+      <div class="chip">Chapter 01 · April - May</div>
       <h2>The time you <span class="grad">found me</span> 🌼</h2>
-      <p>Right at the end of April, a wild me appeared. You didn't run and instead you said hi, and heading into May, that was the exact moment you started charming me. 🐾</p>
+      <p>Right at the end of April, a wild boyfriend candidate appeared. You didn't run away; you said hi, and in May, you completely charmed me. 🐾</p>
 
-      <!-- GOOGLE DRIVE APRIL-MAY ALBUM -->
-      <div class="card" style="margin-top: 24px; padding: 30px 20px;">
+      <div class="card" style="margin-top: 24px; padding: 24px;">
         <span style="font-size: 40px; display: block; margin-bottom: 10px;">📸</span>
         <p style="font-weight: bold; margin-bottom: 6px; font-size: 18px;">Our April & May Memory Capsule</p>
         <p style="font-size: 14px; opacity: 0.8; margin-bottom: 20px;">▼</p>
@@ -313,18 +289,17 @@
         </a>
       </div>
     </div>
-    <div class="scroll-hint">scroll ⬇</div>	
+    <div class="scroll-hint">scroll ⬇</div> 
   </section>
 
   <!-- JUNE -->
   <section class="slide">
     <div class="inner">
-      <div class="chip">Chapter 02 · June 2025</div>
+      <div class="chip">Chapter 02 · June</div>
       <h2>Then came <span class="grad">June</span> ☀️</h2>
-      <p>One month in and you're my favourite notification, my best playlist, my comfort character. I was basically already yours and only yours. 💘</p>
+      <p>One month in and you were already my favourite notification, my best playlist, and my comfort character. I was basically already yours. 💘</p>
 
-      <!-- GOOGLE DRIVE JUNE ALBUM -->
-      <div class="card" style="margin-top: 24px; padding: 30px 20px;">
+      <div class="card" style="margin-top: 24px; padding: 24px;">
         <span style="font-size: 40px; display: block; margin-bottom: 10px;">✨</span>
         <p style="font-weight: bold; margin-bottom: 6px; font-size: 18px;">Our June Memory Capsule</p>
         <p style="font-size: 14px; opacity: 0.8; margin-bottom: 20px;">▼</p>
@@ -336,62 +311,91 @@
     <div class="scroll-hint">scroll ⬇</div>
   </section>
 
-  <!-- BONUS transition into battle -->
-  <section class="slide" id="bonus">
+  <!-- JULY / SEASON 2 START -->
+  <section class="slide" id="sec-s2">
     <div class="inner">
-      <div class="chip">Bonus Round</div>
-      <h2>A wild <span class="grad">Kai Wen</span> appeared! 🐾</h2>
-      <p class="typed" id="bonusType"></p>
-      <button class="btn" id="toBattle">Throw a Poké Ball →</button>
-    </div>
-  </section>
-
-  <!-- BATTLE / CATCH -->
-  <section class="slide" id="battle">
-    <div class="inner">
-      <div class="chip">Gotta catch... me 💗</div>
-      <h2>Pick your <span class="grad">ball</span>, Cutie</h2>
-      <div class="stage" id="stage">
-        <div class="wild" id="wild">🐱</div>
-        <div class="ground"></div>
-        <div class="pokeball" id="thrown"></div>
+      <div class="chip">Chapter 03 · July · Happy Monthsary!</div>
+      <h2>Season 2: <span class="grad">Official Debut</span> 💖</h2>
+      <p>July made us official! Since then, life has been so much sweeter with you by my side. Here is a little message from my heart to yours...</p>
+      
+      <div class="letter-box">
+        <p><b>Dearest <span class="herNameSpan">Yi Ling</span> 💕,</b></p><br>
+        <p>Happy Monthsary! Thank you so much for choosing me. Since this is my very first time being a boyfriend, I was a bit nervous at first about whether I’d be able to do everything right...</p><br>
+        <p>But you’ve been so incredibly sweet, patient, and understanding with me every single day. Thank you for being the absolute cutest partner in the world. 🥺</p><br>
+        <p>I hope we can figure everything out together side by side. Through all the good times and whenever things get tough, let’s always be there for each other and never let go. I love you so much! 💖</p>
       </div>
 
-      <div class="tray" id="tray"></div>
-      <div class="ballinfo" id="ballinfo"></div>
+      <!-- JULY PHOTO DUMP LINK -->
+      <div class="card" style="margin-top: 18px; padding: 20px;">
+        <span style="font-size: 36px; display: block; margin-bottom: 6px;">🎞️</span>
+        <p style="font-weight: bold; margin-bottom: 4px; font-size: 17px;">Our July Monthsary Photo Dump</p>
+        <p style="font-size: 13px; opacity: 0.8; margin-bottom: 16px;">All our official July moments saved here ▼</p>
+        <a href="https://drive.google.com/drive/folders/1dOxUrsKofdnT__4zAqpA6lUQeNWEuKIL" target="_blank" class="btn" style="padding: 10px 22px; font-size: 14px;">
+          Open July Album ↗
+        </a>
+      </div>
+    </div>
+    <div class="scroll-hint">scroll ⬇</div>
+  </section>
 
-      <button class="btn" id="throwBtn">Throw! 🎯</button>
+  <!-- BONUS transition into boyfriend evolution -->
+  <section class="slide" id="bonus">
+    <div class="inner">
+      <div class="chip">Bonus Round · Boyfriend Evolution</div>
+      <h2>Power Up Your Boyfriend! 💋</h2>
+      <p class="typed" id="bonusType"></p>
+      <button class="btn" id="toBattle">Evolve Him →</button>
+    </div>
+  </section>
+
+  <!-- EVOLUTION STAGE -->
+  <section class="slide" id="battle">
+    <div class="inner">
+      <div class="chip">Boyfriend Level Up 💗</div>
+      <h2>Give me kisses & hugs to evolve me!</h2>
+      <div class="stage" id="stage">
+        <div class="evo-badge" id="evoBadge">Lv. 1 Novice Trainee 🐣</div>
+        <div class="wild" id="wild">🐣</div>
+        <div class="evo-sub" id="evoSub">"Enthusiastic beginner, still learning how to hold hands properly."</div>
+      </div>
+
+      <div class="meter-container">
+        <div class="meter-fill" id="meterFill"></div>
+      </div>
+      <p id="meterText" style="font-size: 13px; color: var(--ink-soft); margin-top: 4px;">Month 1 XP: 0%</p>
+
+      <button class="btn" id="powerBtn">Send Kisses & Hugs 💋🤗</button>
     </div>
   </section>
 
 </div>
 
-<!-- caught overlay -->
-<div class="overlay" id="caught">
-  <h1>Gotcha! 🎉</h1>
-  <p>The wild handsome was caught! (it was me. it was always going to be me.) 💖</p>
-  <button class="btn" id="toSeason2">Season 2 → 💞</button>
-</div>
-
-<!-- final overlay -->
+<!-- FINAL OVERLAY -->
 <div class="overlay" id="final">
-  <h1 class="grad">Season 2 Begins Now</h1>
-  <p>No skips, no shuffle — just you on repeat. 🎶💕</p>
-  <p style="font-size:14px;">(to be continued in our archive...) ✦</p>
+  <h1 class="grad">Level 15 Boyfriend Unlocked! 🧸✨</h1>
+  <p>First month complete! Still got plenty to learn, but I'm officially promoted to your certified comfort character. 💖</p>
+  
+  <div class="letter-box" style="margin-top:20px;">
+    <p style="text-align: center; font-size: 18px;"><b>Cheers to Many More Seasons! 🥂✨</b></p>
+    <p style="font-size:14px; margin-top:10px; text-align: center; line-height: 1.6;">
+      "No skips, no shuffle — just you and me on repeat. Thank you for guiding me as I keep leveling up as your boyfriend every day."
+    </p>
+  </div>
+
+  <button class="btn" onclick="location.reload();" style="margin-top:10px;">Back to Archive Cover 🌸</button>
 </div>
 
 <div id="fadeBlack"></div>
 
 <script>
 /* ============================================================
-   ✦ EDIT YOUR NAMES HERE ✦
+   ✦ NAMES & CONFIG ✦
    ============================================================ */
-const MY_NAME  = "Kai Wen";   // your name  (the wild creature being caught)
-const HER_NAME = "Yi Ling💖";  // her name   (the trainer doing the catching)
+const MY_NAME  = "Kai Wen";   // your name 
+const HER_NAME = "Yi Ling💖"; // her name 
 
-document.getElementById('byline').textContent =
-  (HER_NAME.startsWith('[') ? "you" : HER_NAME) + " & " +
-  (MY_NAME.startsWith('[') ? "me" : MY_NAME);
+document.getElementById('byline').textContent = HER_NAME + " & " + MY_NAME;
+document.querySelectorAll('.herNameSpan').forEach(el => el.textContent = HER_NAME.replace('💖',''));
 
 /* PASTEL DECOR */
 (function decorate(){
@@ -408,7 +412,7 @@ document.getElementById('byline').textContent =
     b.style.animationDelay=(Math.random()*8)+'s';
     wrap.appendChild(b);
   }
-  const cute=['🌸','🌼','🌷','💮','🏵️','🌻','💐','🌺','💕','✨','🎀','🦋','💗','🫧'];
+  const cute=['🌸','🌼','🌷','💮','🏵️','🌻','💐','🌺','💕','✨','🎀','🦋','💗','🫧','🐣','🧸'];
   for(let i=0;i<16;i++){
     const e=document.createElement('div');
     e.className='emoji';
@@ -424,32 +428,31 @@ document.getElementById('byline').textContent =
 const archive = document.getElementById('archive');
 const deck    = document.getElementById('deck');
 
-document.getElementById('season1').addEventListener('click', ()=>{
+function openDeck(targetId){
   archive.classList.add('hide');
   setTimeout(()=>{
     archive.style.display='none';
     deck.classList.add('show');
     initObserver();
+    if(targetId){
+      document.getElementById(targetId).scrollIntoView();
+    }
   }, 650);
-});
+}
 
-document.getElementById('season2').addEventListener('click', function(){
-  this.animate(
-    [{transform:'rotate(0)'},{transform:'rotate(-3deg)'},{transform:'rotate(3deg)'},{transform:'rotate(0)'}],
-    {duration:400}
-  );
-});
+document.getElementById('season1').addEventListener('click', ()=> openDeck('sec-s1'));
+document.getElementById('season2').addEventListener('click', ()=> openDeck('sec-s2'));
 
 function initObserver(){
   const obs = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{
       if(e.isIntersecting) e.target.classList.add('visible');
     });
-  }, { threshold:0.5, root:deck });
+  }, { threshold:0.4, root:deck });
   document.querySelectorAll('.slide').forEach(s=>obs.observe(s));
 }
 
-const bonusLine = "low-key been caught since day one... but go ahead, make it official. 💕";
+const bonusLine = "One month in and I'm still learning... give me some love to level me up! 💕";
 const typedEl = document.getElementById('bonusType');
 let bi = 0;
 function typeText(){
@@ -471,91 +474,71 @@ document.getElementById('toBattle').addEventListener('click', ()=>{
   document.getElementById('battle').scrollIntoView({behavior:'smooth'});
 });
 
-const BALLS = {
-  poke:   { name:"Poké Ball",   rate:"100%", quip:"the classic. some things just work 💚", cls:"b-poke",   grad:"linear-gradient(#ee1515 0 50%, #fff 50% 100%)" },
-  great:  { name:"Great Ball",  rate:"100%", quip:"a great ball for an even greater girl 😏", cls:"b-great", grad:"linear-gradient(#3c5aa6 0 50%, #fff 50% 100%)" },
-  ultra:  { name:"Ultra Ball",  rate:"100%", quip:"ultra rare... just like you ✨", cls:"b-ultra", grad:"linear-gradient(#212121 0 50%, #fff 50% 100%)" },
-  master: { name:"Master Ball", rate:"100%", quip:"never misses. neither did you 💘", cls:"b-master", grad:"linear-gradient(#7b2fbe 0 50%, #fff 50% 100%)" },
-  love:   { name:"Love Ball",   rate:"100%", quip:"super effective on cuties 💕", cls:"b-love",   grad:"linear-gradient(#ff8fc7 0 50%, #fff 50% 100%)" }
-};
+/* BOYFRIEND REALISTIC MONTH 1 EVOLUTION MECHANIC */
+let clickCount = 0;
+const maxClicks = 10;
+const wild = document.getElementById('wild');
+const evoBadge = document.getElementById('evoBadge');
+const evoSub = document.getElementById('evoSub');
+const meterFill = document.getElementById('meterFill');
+const meterText = document.getElementById('meterText');
+const powerBtn = document.getElementById('powerBtn');
+const finalOv = document.getElementById('final');
 
-let selectedBall = 'poke';
-const tray = document.getElementById('tray');
-const ballinfo = document.getElementById('ballinfo');
+powerBtn.addEventListener('click', () => {
+  clickCount++;
+  const percentage = Math.min((clickCount / maxClicks) * 100, 100);
+  meterFill.style.width = percentage + '%';
+  meterText.textContent = `Month 1 XP: ${percentage}%`;
 
-Object.keys(BALLS).forEach(key=>{
-  const b = document.createElement('div');
-  b.className = 'ballbtn ' + BALLS[key].cls + (key==='poke' ? ' sel' : '');
-  b.dataset.key = key;
-  b.title = BALLS[key].name;
-  tray.appendChild(b);
-});
+  // Animate character bounce on click
+  wild.style.transform = 'scale(1.25) rotate(6deg)';
+  setTimeout(() => wild.style.transform = 'scale(1) rotate(0deg)', 150);
 
-function renderInfo(){
-  const b = BALLS[selectedBall];
-  ballinfo.innerHTML = '<b>'+b.name+'</b> · catch rate '+b.rate+'<br>'+b.quip;
-}
-renderInfo();
+  // Floating heart effect
+  createFloatingHeart();
 
-tray.addEventListener('click', (e)=>{
-  const btn = e.target.closest('.ballbtn');
-  if(!btn) return;
-  selectedBall = btn.dataset.key;
-  document.querySelectorAll('.ballbtn').forEach(x=>x.classList.remove('sel'));
-  btn.classList.add('sel');
-  renderInfo();
-});
-
-const wild     = document.getElementById('wild');
-const thrown   = document.getElementById('thrown');
-const throwBtn = document.getElementById('throwBtn');
-
-throwBtn.addEventListener('click', throwPokeball);
-
-function throwPokeball(){
-  throwBtn.disabled = true;
-  thrown.style.background = BALLS[selectedBall].grad;
-  thrown.style.opacity = '1';
-  thrown.style.animation = 'throw .7s ease forwards';
-
-  setTimeout(()=>{
-    wild.style.opacity = '0';
-    thrown.style.animation = '';
-    thrown.style.bottom = '120px';
-    shakeSequence(0);
-  }, 720);
-}
-
-function shakeSequence(n){
-  if(n >= 3){
-    setTimeout(showCaught, 400);
-    return;
+  // REALISTIC & FUNNY MONTH 1 PROGRESSION
+  if (clickCount === 3) {
+    wild.textContent = '🐣';
+    evoBadge.textContent = 'Lv. 5 Nervous Trainee 🐣';
+    evoSub.textContent = '"Double-checking every text to make sure it sounds cute enough."';
+  } else if (clickCount === 6) {
+    wild.textContent = '🧋';
+    evoBadge.textContent = 'Lv. 10 Boba Apprentice 🧋';
+    evoSub.textContent = '"Successfully memorized your exact sugar level and ice percentage!"';
+  } else if (clickCount >= maxClicks) {
+    wild.textContent = '🧸✨';
+    evoBadge.textContent = 'Lv. 15 Promising Rookie 🧸✨';
+    evoSub.textContent = '"Month 1 Cleared! Officially your certified comfort character."';
+    powerBtn.disabled = true;
+    powerBtn.textContent = 'MONTH 1 CLEARED! 💕';
+    
+    setTimeout(() => {
+      finalOv.classList.add('show');
+      launchConfetti();
+    }, 900);
   }
-  thrown.style.animation = 'shake .45s ease';
-  setTimeout(()=>{
-    thrown.style.animation = '';
-    setTimeout(()=>shakeSequence(n+1), 220);
-  }, 450);
-}
-
-const caught    = document.getElementById('caught');
-const finalOv   = document.getElementById('final');
-const fadeBlack = document.getElementById('fadeBlack');
-
-function showCaught(){
-  caught.classList.add('show');
-  launchConfetti();
-}
-
-document.getElementById('toSeason2').addEventListener('click', ()=>{
-  fadeBlack.classList.add('show');
-  setTimeout(()=>{
-    caught.classList.remove('show');
-    finalOv.classList.add('show');
-    fadeBlack.classList.remove('show');
-    launchConfetti();
-  }, 520);
 });
+
+function createFloatingHeart() {
+  const heart = document.createElement('div');
+  heart.textContent = ['💖','💋','✨','🥰','🌸'][Math.floor(Math.random()*5)];
+  heart.style.position = 'absolute';
+  heart.style.left = (40 + Math.random()*20) + '%';
+  heart.style.top = '40%';
+  heart.style.fontSize = '24px';
+  heart.style.pointerEvents = 'none';
+  heart.style.transition = 'all 0.8s ease-out';
+  document.getElementById('stage').appendChild(heart);
+
+  setTimeout(() => {
+    heart.style.transform = 'translateY(-60px) scale(1.4)';
+    heart.style.opacity = '0';
+  }, 20);
+
+  setTimeout(() => heart.remove(), 850);
+}
 
 function launchConfetti(){
   const colors = ['#ffc8e1','#cdf2e0','#fff1c9','#e2d7ff','#d4eaff'];
